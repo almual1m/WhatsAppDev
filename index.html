@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WhatsApp Embedded Signup</title>
+        <style>
+            body {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    Helvetica, Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                margin: 0;
+                background-color: #f0f2f5;
+            }
+            .container {
+                text-align: center;
+                padding: 40px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #1c1e21;
+                margin-bottom: 12px;
+                font-size: 24px;
+            }
+            p {
+                color: #65676b;
+                margin-bottom: 32px;
+                font-size: 15px;
+            }
+            #connectBtn {
+                background-color: #0084ff;
+                color: #fff;
+                border: none;
+                padding: 16px 48px;
+                font-size: 18px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: background-color 0.2s ease;
+            }
+            #connectBtn:hover {
+                background-color: #0073e6;
+            }
+            #connectBtn:active {
+                background-color: #0062c4;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>WhatsApp Business Integration</h1>
+            <p>
+                Connect your WhatsApp Business account using Meta Embedded
+                Signup.
+            </p>
+            <button id="connectBtn">Connect WhatsApp</button>
+        </div>
+
+        <script>
+            window.fbAsyncInit = function () {
+                FB.init({
+                    appId: "1209570647374869",
+                    cookie: true,
+                    xfbml: true,
+                    version: "v19.0",
+                });
+            };
+
+            (function (d, s, id) {
+                var js,
+                    fjs = d.getElementsByTagName(s)[0];
+                if (d.getElementById(id)) return;
+                js = d.createElement(s);
+                js.id = id;
+                js.src = "https://connect.facebook.net/en_US/sdk.js";
+                fjs.parentNode.insertBefore(js, fjs);
+            })(document, "script", "facebook-jssdk");
+
+            document
+                .getElementById("connectBtn")
+                .addEventListener("click", function () {
+                    FB.login(
+                        function (response) {
+                            console.log("FB.login full response:", response);
+
+                            if (response.authResponse) {
+                                var code = response.authResponse.code;
+                                var setupAction =
+                                    response.authResponse.setup_action;
+                                console.log("Extracted code:", code);
+                                console.log(
+                                    "Extracted setup_action:",
+                                    setupAction,
+                                );
+                            } else {
+                                console.warn(
+                                    "User cancelled login or did not fully authorize.",
+                                );
+                            }
+                        },
+                        {
+                            extras: {
+                                feature: "whatsapp_embedded_signup",
+                                setup: {},
+                            },
+                            scope: "business_management,whatsapp_business_management,whatsapp_business_messaging",
+                        },
+                    );
+                });
+        </script>
+    </body>
+</html>
