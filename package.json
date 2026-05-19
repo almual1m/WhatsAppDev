@@ -1,0 +1,12 @@
+{
+  "name": "whatsapp-webhook-server",
+  "version": "1.0.0",
+  "description": "Lightweight webhook receiver for the Meta WhatsApp Cloud API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
